@@ -14,7 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import by.arsy.historyphotos.feature.places.domain.ImageDomainEntity
+import by.arsy.historyphotos.feature.places.domain.ImageModel
 import by.arsy.historyphotos.feature.places.presentation.viewModel.ImageDownloadState
 import by.arsy.historyphotos.feature.places.presentation.viewModel.PlacesViewModel
 import coil3.compose.AsyncImage
@@ -53,7 +53,7 @@ fun PlacesScreen(
 
 @Composable
 fun ImageRow(
-    imageEntity: ImageDomainEntity,
+    imageEntity: ImageModel,
     modifier: Modifier = Modifier,
 ) {
     Row(
