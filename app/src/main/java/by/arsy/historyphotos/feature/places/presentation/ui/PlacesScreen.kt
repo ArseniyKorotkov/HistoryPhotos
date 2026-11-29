@@ -30,7 +30,7 @@ fun PlacesScreen(
         contentAlignment = Alignment.TopStart,
         modifier = modifier,
     ) {
-        if (uiState.imageDownloadState == ImageDownloadState.Process) {
+        if (uiState.imageDownloadState == ImageDownloadState.Loading) {
             Text("Loading...")
             LaunchedEffect(Unit) {
                 viewModel.updateImages()
