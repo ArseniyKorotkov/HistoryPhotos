@@ -5,7 +5,10 @@ import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
 class ImageStorage {
-    val url: String = "https://img.pastvu.com/d/"
+    private val url = "https://img.pastvu.com/"
+    val standardSizeUrl: String = "${url}d/"
+    val originalSizeUrl: String = "${url}a/"
+    val thumbnailSizeUrl: String = "${url}h/"
 
     suspend fun getImageList(): List<ImageDto> {
         delay(3000.milliseconds)
