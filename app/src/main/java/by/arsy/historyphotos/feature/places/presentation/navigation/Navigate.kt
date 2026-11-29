@@ -9,13 +9,13 @@ import androidx.navigation.compose.composable
 import by.arsy.historyphotos.feature.places.data.ImageRepositoryImpl
 import by.arsy.historyphotos.feature.places.data.storage.ImageStorage
 import by.arsy.historyphotos.feature.places.domain.GetImagesUseCase
-import by.arsy.historyphotos.feature.places.presentation.ui.PlacesScreen
+import by.arsy.historyphotos.feature.places.presentation.ui.PlacesRoute
 import by.arsy.historyphotos.feature.places.presentation.viewModel.PlacesViewModel
 import by.arsy.historyphotos.presentation.navigation.NavType
 
 fun NavGraphBuilder.placesScreen(modifier: Modifier = Modifier) {
     composable<NavType.Places> {
-        PlacesScreen(
+        PlacesRoute(
             viewModel =
                 viewModel(
                     factory =

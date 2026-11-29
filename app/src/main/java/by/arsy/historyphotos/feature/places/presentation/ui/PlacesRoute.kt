@@ -8,51 +8,63 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import by.arsy.historyphotos.feature.places.domain.ImageModel
-import by.arsy.historyphotos.feature.places.presentation.viewModel.ImageDownloadState
+import by.arsy.historyphotos.feature.places.presentation.viewModel.PlacesUiState
 import by.arsy.historyphotos.feature.places.presentation.viewModel.PlacesViewModel
 import coil3.compose.AsyncImage
 
 @Composable
-fun PlacesScreen(
+fun PlacesRoute(
     viewModel: PlacesViewModel,
     modifier: Modifier = Modifier,
 ) {
-    val uiState by viewModel.uiState.collectAsState()
+    val placesUiState by viewModel.placesUiState.collectAsStateWithLifecycle()
 
+    when (val state = placesUiState) {
+        is PlacesUiState.Loading ->
+            Text(
+                text = "Loading...",
+                modifier = modifier,
+            )
+
+        is PlacesUiState.Content ->
+            PlacesScreen(
+                imageList = state.images,
+                modifier = modifier,
+            )
+    }
+}
+
+@Composable
+private fun PlacesScreen(
+    imageList: List<ImageModel>,
+    modifier: Modifier = Modifier,
+) {
     Box(
         contentAlignment = Alignment.TopStart,
         modifier = modifier,
     ) {
-        if (uiState.imageDownloadState == ImageDownloadState.Loading) {
-            Text("Loading...")
-            LaunchedEffect(Unit) {
-                viewModel.updateImages()
-            }
-        } else {
-            LazyColumn {
-                items(
-                    items = uiState.imageList,
-                    key = { it.id },
-                ) { imageEntity ->
-                    ImageRow(
-                        imageEntity = imageEntity,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
+        LazyColumn {
+            items(
+                items = imageList,
+                key = { it.id },
+            ) { imageEntity ->
+                ImageRow(
+                    imageEntity = imageEntity,
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         }
     }
 }
 
 @Composable
-fun ImageRow(
+private fun ImageRow(
     imageEntity: ImageModel,
     modifier: Modifier = Modifier,
 ) {

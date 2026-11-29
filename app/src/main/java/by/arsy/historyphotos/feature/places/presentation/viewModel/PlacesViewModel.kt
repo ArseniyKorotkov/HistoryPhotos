@@ -6,24 +6,26 @@ import by.arsy.historyphotos.feature.places.domain.GetImagesUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class PlacesViewModel(
     private val getImagesUseCase: GetImagesUseCase,
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(UiState())
+    private val _placesUiState = MutableStateFlow<PlacesUiState>(value = PlacesUiState.Loading)
+    val placesUiState = _placesUiState.asStateFlow()
 
-    val uiState = _uiState.asStateFlow()
+    init {
+        updateImages()
+    }
 
     fun updateImages() {
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                _uiState.value =
-                    _uiState.value.copy(
-                        imageList = getImagesUseCase.execute(),
-                        imageDownloadState = ImageDownloadState.Complete,
-                    )
+                _placesUiState.update {
+                    PlacesUiState.Content(images = getImagesUseCase.execute())
+                }
             }
         }
     }
