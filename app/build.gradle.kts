@@ -67,7 +67,7 @@ dependencies {
     implementation(libs.coil3.network.ktor3)
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.android)
-    testImplementation(libs.junit)
+    testImplementation(libs.kotlin.test.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

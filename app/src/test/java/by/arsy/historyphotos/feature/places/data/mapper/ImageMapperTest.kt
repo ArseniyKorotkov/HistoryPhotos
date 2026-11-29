@@ -1,31 +1,22 @@
 package by.arsy.historyphotos.feature.places.data.mapper
 
-import by.arsy.historyphotos.feature.places.data.entity.ImageDto
-import junit.framework.TestCase.assertEquals
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class ImageMapperTest {
+    private val testData = ImageMapperTestData()
+
     @Test
-    fun mapTest() {
-        val url = "exampleUrl"
-        val imageDto =
-            ImageDto(
-                s = 0,
-                cid = 801671,
-                title = "Перекрёсток улиц Советской и Ленинской",
-                file = "/f/0/o/f0o4h75hj65k7jexwq.jpg",
-                dir = null,
-                geo = listOf(),
-                year = null,
-                ccount = null,
-            )
+    fun `should build image url and map to ImageModel()`() {
+        val url = "https://img.pastvu.com/d/"
+        val imageDto = testData.getImageDto()
         val imageModel = ImageMapper().toModel(url, imageDto)
 
         assertEquals(imageDto.cid, imageModel.id)
 
         assertEquals(imageDto.title, imageModel.title)
 
-        val expectedFile = "$url${imageDto.file}"
+        val expectedFile = "https://img.pastvu.com/d/f/0/o/f0o4h75hj65k7jexwq.jpg"
         assertEquals(expectedFile, imageModel.file)
     }
 }
