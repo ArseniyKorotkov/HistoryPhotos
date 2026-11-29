@@ -4,16 +4,13 @@ import by.arsy.historyphotos.feature.places.data.entity.ImageDto
 import by.arsy.historyphotos.feature.places.domain.ImageModel
 
 class ImageMapper {
-    fun toModel(
+    fun map(
         url: String,
         imageDto: ImageDto,
-    ): ImageModel {
-        imageDto.run {
-            return ImageModel(
-                id = cid,
-                title = title,
-                file = "$url$file",
-            )
-        }
-    }
+    ): ImageModel =
+        ImageModel(
+            id = imageDto.cid,
+            title = imageDto.title,
+            imageUrl = "$url${imageDto.file}",
+        )
 }

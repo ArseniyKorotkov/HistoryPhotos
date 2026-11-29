@@ -10,7 +10,7 @@ class ImageRepositoryImpl(
 ) : ImageRepository {
     override suspend fun getImageList(): List<ImageModel> =
         imageStorage.getImageList().map {
-            ImageMapper().toModel(
+            ImageMapper().map(
                 url = imageStorage.url,
                 imageDto = it,
             )

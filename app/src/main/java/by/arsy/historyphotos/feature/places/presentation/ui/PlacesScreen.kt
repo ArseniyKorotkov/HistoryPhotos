@@ -61,7 +61,7 @@ fun ImageRow(
         modifier = modifier,
     ) {
         AsyncImage(
-            model = imageEntity.file,
+            model = imageEntity.imageUrl,
             contentDescription = null,
             modifier = Modifier.size(50.dp),
         )
