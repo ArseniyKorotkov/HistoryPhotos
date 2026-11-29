@@ -10,6 +10,7 @@ import by.arsy.historyphotos.feature.places.data.ImageRepositoryImpl
 import by.arsy.historyphotos.feature.places.data.storage.ImageStorage
 import by.arsy.historyphotos.feature.places.domain.GetImagesUseCase
 import by.arsy.historyphotos.feature.places.presentation.ui.PlacesRoute
+import by.arsy.historyphotos.feature.places.presentation.viewModel.DispatcherProvider
 import by.arsy.historyphotos.feature.places.presentation.viewModel.PlacesViewModel
 import by.arsy.historyphotos.presentation.navigation.NavType
 
@@ -24,7 +25,10 @@ fun NavGraphBuilder.placesScreen(modifier: Modifier = Modifier) {
                                 val storage = ImageStorage()
                                 val repository = ImageRepositoryImpl(storage)
                                 val useCase = GetImagesUseCase(repository)
-                                PlacesViewModel(useCase)
+                                PlacesViewModel(
+                                    getImagesUseCase = useCase,
+                                    dispatcherProvider = DispatcherProvider.IO,
+                                )
                             }
                         },
                 ),
