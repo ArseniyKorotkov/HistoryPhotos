@@ -3,18 +3,16 @@ package by.arsy.historyphotos.feature.places.presentation.viewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 
-sealed interface DispatcherProvider {
-    val dispatcher: CoroutineDispatcher
+interface DispatcherProvider {
+    val main: CoroutineDispatcher
 
-    data object Main : DispatcherProvider {
-        override val dispatcher: CoroutineDispatcher = Dispatchers.Main
-    }
+    val io: CoroutineDispatcher
 
-    data object IO : DispatcherProvider {
-        override val dispatcher: CoroutineDispatcher = Dispatchers.IO
-    }
-
-    data object Default : DispatcherProvider {
-        override val dispatcher: CoroutineDispatcher = Dispatchers.Default
-    }
+    val default: CoroutineDispatcher
 }
+
+class CoroutineDispatcherProvider(
+    override val main: CoroutineDispatcher = Dispatchers.Main,
+    override val io: CoroutineDispatcher = Dispatchers.IO,
+    override val default: CoroutineDispatcher = Dispatchers.Default,
+) : DispatcherProvider

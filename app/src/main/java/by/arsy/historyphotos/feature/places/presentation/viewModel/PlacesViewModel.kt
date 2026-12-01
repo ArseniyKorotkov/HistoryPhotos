@@ -22,7 +22,7 @@ class PlacesViewModel(
 
     fun updateImages() {
         viewModelScope.launch {
-            withContext(dispatcherProvider.dispatcher) {
+            withContext(dispatcherProvider.io) {
                 _placesUiState.update {
                     PlacesUiState.Content(images = getImagesUseCase.execute())
                 }
