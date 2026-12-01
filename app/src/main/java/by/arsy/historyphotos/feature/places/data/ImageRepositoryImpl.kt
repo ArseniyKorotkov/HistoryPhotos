@@ -7,7 +7,7 @@ import by.arsy.historyphotos.feature.places.domain.ImageRepository
 
 class ImageRepositoryImpl(
     private val imageStorage: ImageStorage,
-    private val imageMapper: ImageMapper = ImageMapper(),
+    private val imageMapper: ImageMapper,
 ) : ImageRepository {
     override suspend fun getImageList(): List<ImageModel> =
         imageStorage.getImageList().map {

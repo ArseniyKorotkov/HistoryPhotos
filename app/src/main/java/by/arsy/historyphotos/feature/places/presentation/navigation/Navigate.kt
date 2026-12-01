@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import by.arsy.historyphotos.feature.places.data.ImageRepositoryImpl
+import by.arsy.historyphotos.feature.places.data.mapper.ImageMapper
 import by.arsy.historyphotos.feature.places.data.storage.ImageStorage
 import by.arsy.historyphotos.feature.places.domain.GetImagesUseCase
 import by.arsy.historyphotos.feature.places.presentation.ui.PlacesRoute
@@ -23,8 +24,12 @@ fun NavGraphBuilder.placesScreen(modifier: Modifier = Modifier) {
                         viewModelFactory {
                             initializer {
                                 val storage = ImageStorage()
-                                val repository = ImageRepositoryImpl(storage)
-                                val useCase = GetImagesUseCase(repository)
+                                val repository =
+                                    ImageRepositoryImpl(
+                                        imageStorage = storage,
+                                        imageMapper = ImageMapper(),
+                                    )
+                                val useCase = GetImagesUseCase(imageRepository = repository)
                                 PlacesViewModel(
                                     getImagesUseCase = useCase,
                                     dispatcherProvider = DispatcherProvider.IO,
