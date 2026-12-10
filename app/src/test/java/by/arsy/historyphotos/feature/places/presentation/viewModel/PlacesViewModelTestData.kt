@@ -1,6 +1,7 @@
 package by.arsy.historyphotos.feature.places.presentation.viewModel
 
 import by.arsy.historyphotos.feature.places.domain.ImageModel
+import java.io.IOException
 
 fun getImageModelList(): List<ImageModel> =
     listOf(
@@ -25,3 +26,5 @@ fun getImageModelList(): List<ImageModel> =
             imageUrl = "4/9/5/4955kqd6z01414ar16.jpg",
         ),
     )
+
+class TestFailLoadException : IOException()

@@ -6,12 +6,11 @@ import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-import org.junit.After
-import org.junit.Before
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -19,10 +18,9 @@ import kotlin.test.assertEquals
 class PlacesViewModelTest {
     private val dispatcherProvider = StandardTestDispatcherProvider()
     private val getImagesUseCase: GetImagesUseCase = mockk()
-
     private lateinit var viewModel: PlacesViewModel
 
-    @Before
+    @BeforeTest
     fun setup() {
         Dispatchers.setMain(dispatcherProvider.testDispatcher)
 
@@ -33,13 +31,13 @@ class PlacesViewModelTest {
             )
     }
 
-    @After
+    @AfterTest
     fun reset() {
         Dispatchers.resetMain()
     }
 
     @Test
-    fun `update image models list`() =
+    fun `should load data after create view model`() {
         runTest(context = dispatcherProvider.testDispatcher) {
             coEvery { getImagesUseCase.execute() } returns getImageModelList()
 
@@ -49,7 +47,36 @@ class PlacesViewModelTest {
                     awaitItem(),
                 )
 
-                advanceUntilIdle()
+                assertEquals(
+                    PlacesUiState.Content(images = getImageModelList()),
+                    awaitItem(),
+                )
+            }
+        }
+    }
+
+    @Test
+    fun `should start update data after update images in view model`() {
+        runTest(context = dispatcherProvider.testDispatcher) {
+            coEvery { getImagesUseCase.execute() } returns getImageModelList()
+
+            viewModel.placesUiState.test {
+                assertEquals(
+                    PlacesUiState.Loading,
+                    awaitItem(),
+                )
+
+                assertEquals(
+                    PlacesUiState.Content(images = getImageModelList()),
+                    awaitItem(),
+                )
+
+                viewModel.updateImages()
+
+                assertEquals(
+                    PlacesUiState.Loading,
+                    awaitItem(),
+                )
 
                 assertEquals(
                     PlacesUiState.Content(images = getImageModelList()),
@@ -57,4 +84,25 @@ class PlacesViewModelTest {
                 )
             }
         }
+    }
+
+    @Test
+    fun `should make error state when load data fail`() {
+        runTest(context = dispatcherProvider.testDispatcher) {
+            val exception = TestFailLoadException()
+            coEvery { getImagesUseCase.execute() } throws exception
+
+            viewModel.placesUiState.test {
+                assertEquals(
+                    PlacesUiState.Loading,
+                    awaitItem(),
+                )
+
+                assertEquals(
+                    PlacesUiState.Error(exception = exception),
+                    awaitItem(),
+                )
+            }
+        }
+    }
 }
