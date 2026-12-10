@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import okio.IOException
 
 class PlacesViewModel(
     private val getImagesUseCase: GetImagesUseCase,
@@ -21,10 +22,17 @@ class PlacesViewModel(
     }
 
     fun updateImages() {
+        _placesUiState.update {
+            PlacesUiState.Loading
+        }
         viewModelScope.launch {
             withContext(dispatcherProvider.io) {
                 _placesUiState.update {
-                    PlacesUiState.Content(images = getImagesUseCase.execute())
+                    try {
+                        PlacesUiState.Content(images = getImagesUseCase.execute())
+                    } catch (ex: IOException) {
+                        PlacesUiState.Error(exception = ex)
+                    }
                 }
             }
         }

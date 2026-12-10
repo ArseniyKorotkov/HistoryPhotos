@@ -27,5 +27,12 @@ fun PlacesRoute(
                 imageList = state.images,
                 modifier = modifier,
             )
+
+        is PlacesUiState.Error -> {
+            Text(
+                text = "Loading wrong",
+                modifier = modifier,
+            )
+        }
     }
 }
