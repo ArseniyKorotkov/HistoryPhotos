@@ -9,6 +9,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import okio.IOException
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -18,17 +19,10 @@ import kotlin.test.assertEquals
 class PlacesViewModelTest {
     private val dispatcherProvider = StandardTestDispatcherProvider()
     private val getImagesUseCase: GetImagesUseCase = mockk()
-    private lateinit var viewModel: PlacesViewModel
 
     @BeforeTest
     fun setup() {
         Dispatchers.setMain(dispatcherProvider.testDispatcher)
-
-        viewModel =
-            PlacesViewModel(
-                getImagesUseCase = getImagesUseCase,
-                dispatcherProvider = dispatcherProvider,
-            )
     }
 
     @AfterTest
@@ -40,6 +34,8 @@ class PlacesViewModelTest {
     fun `should load data after create view model`() {
         runTest(context = dispatcherProvider.testDispatcher) {
             coEvery { getImagesUseCase.execute() } returns getImageModelList()
+
+            val viewModel = createPlacesViewModel()
 
             viewModel.placesUiState.test {
                 assertEquals(
@@ -59,6 +55,8 @@ class PlacesViewModelTest {
     fun `should start update data after update images in view model`() {
         runTest(context = dispatcherProvider.testDispatcher) {
             coEvery { getImagesUseCase.execute() } returns getImageModelList()
+
+            val viewModel = createPlacesViewModel()
 
             viewModel.placesUiState.test {
                 assertEquals(
@@ -89,8 +87,9 @@ class PlacesViewModelTest {
     @Test
     fun `should make error state when load data fail`() {
         runTest(context = dispatcherProvider.testDispatcher) {
-            val exception = TestFailLoadException()
-            coEvery { getImagesUseCase.execute() } throws exception
+            coEvery { getImagesUseCase.execute() } throws IOException()
+
+            val viewModel = createPlacesViewModel()
 
             viewModel.placesUiState.test {
                 assertEquals(
@@ -99,10 +98,16 @@ class PlacesViewModelTest {
                 )
 
                 assertEquals(
-                    PlacesUiState.Error(exception = exception),
+                    PlacesUiState.Error(errorReason = LoadingError.NO_INTERNET),
                     awaitItem(),
                 )
             }
         }
     }
+
+    private fun createPlacesViewModel(): PlacesViewModel =
+        PlacesViewModel(
+            getImagesUseCase = getImagesUseCase,
+            dispatcherProvider = dispatcherProvider,
+        )
 }

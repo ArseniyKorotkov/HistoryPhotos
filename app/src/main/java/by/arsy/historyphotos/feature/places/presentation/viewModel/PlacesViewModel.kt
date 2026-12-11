@@ -7,8 +7,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import okio.IOException
+import kotlin.coroutines.cancellation.CancellationException
 
 class PlacesViewModel(
     private val getImagesUseCase: GetImagesUseCase,
@@ -22,19 +22,25 @@ class PlacesViewModel(
     }
 
     fun updateImages() {
-        _placesUiState.update {
-            PlacesUiState.Loading
-        }
-        viewModelScope.launch {
-            withContext(dispatcherProvider.io) {
-                _placesUiState.update {
-                    try {
-                        PlacesUiState.Content(images = getImagesUseCase.execute())
-                    } catch (ex: IOException) {
-                        PlacesUiState.Error(exception = ex)
-                    }
+        _placesUiState.update { PlacesUiState.Loading }
+
+        viewModelScope.launch(context = dispatcherProvider.io) {
+            val result = runCatching { getImagesUseCase.execute() }
+
+            result
+                .onSuccess { images ->
+                    _placesUiState.update { PlacesUiState.Content(images = images) }
+                }.onFailure { throwable ->
+                    if (throwable is CancellationException) throw throwable
+
+                    val reason =
+                        when (throwable) {
+                            is IOException -> LoadingError.NO_INTERNET
+                            else -> LoadingError.UNKNOWN
+                        }
+
+                    _placesUiState.update { PlacesUiState.Error(errorReason = reason) }
                 }
-            }
         }
     }
 }
