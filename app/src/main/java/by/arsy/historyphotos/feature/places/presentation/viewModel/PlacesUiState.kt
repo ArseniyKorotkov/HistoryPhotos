@@ -8,4 +8,13 @@ sealed interface PlacesUiState {
     data class Content(
         val images: List<ImageModel>,
     ) : PlacesUiState
+
+    data class Error(
+        val errorReason: LoadingError,
+    ) : PlacesUiState
+}
+
+enum class LoadingError {
+    NO_INTERNET,
+    UNKNOWN,
 }
