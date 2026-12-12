@@ -9,7 +9,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-import okio.IOException
+import java.io.IOException
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -85,7 +85,7 @@ class PlacesViewModelTest {
     }
 
     @Test
-    fun `should make error state when load data fail`() {
+    fun `should show no internet error state when load data fail with IOException`() {
         runTest(context = dispatcherProvider.testDispatcher) {
             coEvery { getImagesUseCase.execute() } throws IOException()
 
@@ -99,6 +99,27 @@ class PlacesViewModelTest {
 
                 assertEquals(
                     PlacesUiState.Error(errorReason = LoadingError.NO_INTERNET),
+                    awaitItem(),
+                )
+            }
+        }
+    }
+
+    @Test
+    fun `should show unknown error state when load data fail with not IOException`() {
+        runTest(context = dispatcherProvider.testDispatcher) {
+            coEvery { getImagesUseCase.execute() } throws RuntimeException()
+
+            val viewModel = createPlacesViewModel()
+
+            viewModel.placesUiState.test {
+                assertEquals(
+                    PlacesUiState.Loading,
+                    awaitItem(),
+                )
+
+                assertEquals(
+                    PlacesUiState.Error(errorReason = LoadingError.UNKNOWN),
                     awaitItem(),
                 )
             }
