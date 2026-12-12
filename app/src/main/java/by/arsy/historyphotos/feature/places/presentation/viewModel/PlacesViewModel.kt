@@ -33,14 +33,15 @@ class PlacesViewModel(
                 }.onFailure { throwable ->
                     if (throwable is CancellationException) throw throwable
 
-                    val reason =
-                        when (throwable) {
-                            is IOException -> LoadingError.NO_INTERNET
-                            else -> LoadingError.UNKNOWN
-                        }
-
+                    val reason = loadingErrorReason(throwable)
                     _placesUiState.update { PlacesUiState.Error(errorReason = reason) }
                 }
         }
     }
+
+    private fun loadingErrorReason(throwable: Throwable): LoadingError =
+        when (throwable) {
+            is IOException -> LoadingError.NO_INTERNET
+            else -> LoadingError.UNKNOWN
+        }
 }
