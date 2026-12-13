@@ -1,4 +1,4 @@
-package by.arsy.historyphotos.feature.places.domain
+package by.arsy.model
 
 data class ImageModel(
     val id: Long,
