@@ -2,8 +2,8 @@ package by.arsy.historyphotos.feature.places.data
 
 import by.arsy.historyphotos.feature.places.data.mapper.ImageMapper
 import by.arsy.historyphotos.feature.places.data.storage.ImageStorage
-import by.arsy.historyphotos.feature.places.domain.ImageModel
 import by.arsy.historyphotos.feature.places.domain.ImageRepository
+import by.arsy.model.ImageModel
 
 class ImageRepositoryImpl(
     private val imageStorage: ImageStorage,

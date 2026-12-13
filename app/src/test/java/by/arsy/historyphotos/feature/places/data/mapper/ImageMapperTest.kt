@@ -1,6 +1,6 @@
 package by.arsy.historyphotos.feature.places.data.mapper
 
-import by.arsy.historyphotos.feature.places.domain.ImageModel
+import by.arsy.model.ImageModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

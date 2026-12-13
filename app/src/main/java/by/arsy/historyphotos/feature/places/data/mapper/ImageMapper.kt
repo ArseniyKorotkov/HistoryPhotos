@@ -1,7 +1,7 @@
 package by.arsy.historyphotos.feature.places.data.mapper
 
 import by.arsy.historyphotos.feature.places.data.entity.ImageDto
-import by.arsy.historyphotos.feature.places.domain.ImageModel
+import by.arsy.model.ImageModel
 
 class ImageMapper {
     fun map(

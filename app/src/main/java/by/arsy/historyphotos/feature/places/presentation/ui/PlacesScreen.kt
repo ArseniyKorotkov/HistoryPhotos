@@ -12,8 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import by.arsy.historyphotos.feature.places.domain.ImageModel
 import by.arsy.historyphotos.presentation.theme.HistoryPhotosTheme
+import by.arsy.model.ImageModel
 import coil3.compose.AsyncImage
 
 @Composable

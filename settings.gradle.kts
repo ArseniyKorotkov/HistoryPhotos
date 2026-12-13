@@ -24,4 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "HistoryPhotos"
 include(":app")
- 
+include(":core:model")

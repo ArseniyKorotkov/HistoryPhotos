@@ -1,6 +1,6 @@
 package by.arsy.historyphotos.feature.places.presentation.viewModel
 
-import by.arsy.historyphotos.feature.places.domain.ImageModel
+import by.arsy.model.ImageModel
 
 fun getImageModelList(): List<ImageModel> =
     listOf(

@@ -1,6 +1,6 @@
 package by.arsy.historyphotos.feature.places.presentation.viewModel
 
-import by.arsy.historyphotos.feature.places.domain.ImageModel
+import by.arsy.model.ImageModel
 
 sealed interface PlacesUiState {
     data object Loading : PlacesUiState
