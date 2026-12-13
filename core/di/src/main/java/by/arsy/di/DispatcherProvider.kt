@@ -1,4 +1,4 @@
-package by.arsy.historyphotos.feature.places.presentation.viewModel
+package by.arsy.di
 
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
